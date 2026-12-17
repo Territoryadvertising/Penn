@@ -592,6 +592,38 @@ html,body{overflow-x:hidden}
 .panel-b{padding-left:16px;padding-right:16px}
 .panel-b > .li{margin-left:-16px;margin-right:-16px}
 .clock-card .panel-b{padding:14px 16px !important}
+
+/* ===== phone: top menu as one row of 6, hour log as cards (2026-12-16) ===== */
+@media(max-width:760px){
+  .topbar{gap:6px !important;padding:6px 10px 4px !important}
+  .tb-user{width:auto !important;margin-left:auto}
+  .tb-user #who{display:none}
+  .tabs{order:3;flex-basis:100%;width:100%;display:grid !important;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;overflow:visible !important}
+  .topbar .tab{flex-direction:column;gap:2px;padding:6px 0 !important;font-size:11px !important;justify-content:center;text-align:center;min-width:0}
+  .topbar .tab span{font-size:18px !important;line-height:1}
+  #v-hourlog .tbl{min-width:0 !important;display:block}
+  #v-hourlog .tbl thead{display:none}
+  #v-hourlog .tbl tbody{display:block}
+  #v-hourlog .tbl tr{display:grid;grid-template-columns:30px minmax(0,1fr) auto;grid-template-areas:"chk date amt" "chk who hrs" "chk work rate" "chk job st" ". act act";gap:3px 10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  #v-hourlog .tbl td{display:block;padding:0 !important;border:0 !important;text-align:left !important;font-size:14px;min-width:0;word-break:normal !important;overflow-wrap:anywhere}
+  #v-hourlog .tbl td:nth-child(1){grid-area:chk;padding-top:2px !important}
+  #v-hourlog .tbl td:nth-child(1) input{width:22px !important;height:22px}
+  #v-hourlog .tbl td:nth-child(2){grid-area:date;font-weight:600}
+  #v-hourlog .tbl td:nth-child(3){grid-area:who}
+  #v-hourlog .tbl td:nth-child(4){grid-area:job;color:var(--muted);font-size:13px}
+  #v-hourlog .tbl td:nth-child(4)::before{content:"Job: "}
+  #v-hourlog .tbl td:nth-child(5){grid-area:work;color:var(--muted);font-size:13px}
+  #v-hourlog .tbl td:nth-child(6){grid-area:hrs;text-align:right !important}
+  #v-hourlog .tbl td:nth-child(6)::after{content:" hrs"}
+  #v-hourlog .tbl td:nth-child(7){grid-area:rate;text-align:right !important;color:var(--muted);font-size:13px}
+  #v-hourlog .tbl td:nth-child(7)::after{content:"/hr"}
+  #v-hourlog .tbl td:nth-child(8){grid-area:amt;text-align:right !important;font-weight:700}
+  #v-hourlog .tbl td:nth-child(9){grid-area:st;text-align:right !important}
+  #v-hourlog .tbl td:nth-child(10){grid-area:act;text-align:right !important;margin-top:6px}
+  #v-hourlog .tbl td:nth-child(10) .btn{min-height:36px;padding:6px 14px}
+  #v-hourlog .tbl td div{font-size:12px;color:var(--muted);font-weight:400}
+  #v-hourlog .panel-h{flex-wrap:wrap;gap:6px}
+}
 /* ===== phone fit (2026-12-16): no zoom on login, clock card fits one screen ===== */
 @media (max-width:900px), (pointer:coarse){
   input,select,textarea{font-size:16px !important}
